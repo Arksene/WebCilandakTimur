@@ -15,7 +15,6 @@ const app = express();
 const prisma = new PrismaClient();
 
 app.use(express.json());
-app.use(cors()); // Mengizinkan semua akses untuk sementara di lokal
 app.use("/api/auth", authRoute);
 app.use("/api/berita", beritaRoute);
 app.use("/api/dokumen-publik", dokumenPublikRoute);
