@@ -13,6 +13,13 @@ import chatRoute from "./Routes/ChatRoute.js";
 
 const app = express();
 const prisma = new PrismaClient();
+const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
+  .split(",");
+
+app.use(cors({
+  origin: allowedOrigins,
+}));
+app.use(express.json());
 
 app.use(express.json());
 app.use("/api/auth", authRoute);
