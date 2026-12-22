@@ -16,10 +16,7 @@ const prisma = new PrismaClient();
 const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
   .split(",");
 
-app.use(cors({
-  origin: allowedOrigins,
-}));
-app.use(express.json());
+
 
 app.use(express.json());
 app.use("/api/auth", authRoute);
@@ -31,8 +28,12 @@ app.use("/api/pengaduan", pengaduanRoute);
 app.use("/api/wilayah", wilayahRoute);
 app.use("/api/chat", chatRoute);
 
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.use(cors({
+  origin: allowedOrigins,
+}));
 
 app.get("/", (req, res) => {
   res.send("API OK");
