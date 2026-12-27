@@ -92,6 +92,7 @@ export const getAllPengaduan = async (req, res) => {
       namaPengadu: true,
       judulPengaduan: true,
       buktiFotoUrl: true,
+      isiPengaduan: true,
       status: true,
       createdAt: true,
     },
