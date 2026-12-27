@@ -7,6 +7,7 @@ import {
   updateStatusPengaduan,
   updatePengaduan,
   deletePengaduan,
+  getAllPengaduanAdmin,
 } from "../Controllers/PengaduanController.js";
 import authMiddleware from "../Middlewares/authMiddleware.js";
 import upload from "../Middlewares/uploadMiddleware.js";
@@ -18,6 +19,7 @@ router.post("/", upload.single("buktiFoto"), createPengaduan);
 
 //  Ambil semua pengaduan
 router.get("/", getAllPengaduan);
+router.get("/admin", authMiddleware, getAllPengaduanAdmin);  
 
 //  Ambil pengaduan berdasarkan ID
 router.get("/id/:id", getPengaduanById);
