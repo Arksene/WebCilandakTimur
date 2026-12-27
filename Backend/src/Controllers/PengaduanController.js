@@ -212,58 +212,6 @@ Layanan Pengaduan Kelurahan Cilandak Timur
   }
 };
 
-// Update pengaduan
-export const updatePengaduan = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { namaPengadu, email, isiPengaduan, status } = req.body;
-
-    const existingPengaduan = await prisma.pengaduan.findUnique({
-      where: { id },
-    });
-
-    if (!existingPengaduan) {
-      return res.status(404).json({
-        success: false,
-        message: "Pengaduan tidak ditemukan",
-      });
-    }
-
-    if (status) {
-      const validStatus = ["PENDING", "PROSES", "SELESAI"];
-      if (!validStatus.includes(status.toUpperCase())) {
-        return res.status(400).json({
-          success: false,
-          message: "Status tidak valid. Gunakan: PENDING, PROSES, atau SELESAI",
-        });
-      }
-    }
-
-    const updatedPengaduan = await prisma.pengaduan.update({
-      where: { id },
-      data: {
-        namaPengadu: namaPengadu || existingPengaduan.namaPengadu,
-        email: email || existingPengaduan.email,
-        isiPengaduan: isiPengaduan || existingPengaduan.isiPengaduan,
-        status: status ? status.toUpperCase() : existingPengaduan.status,
-      },
-    });
-
-    res.status(200).json({
-      success: true,
-      message: "Pengaduan berhasil diperbarui",
-      data: updatedPengaduan,
-    });
-  } catch (error) {
-    console.error("Error updating pengaduan:", error);
-    res.status(500).json({
-      success: false,
-      message: "Gagal memperbarui pengaduan",
-      error: error.message,
-    });
-  }
-};
-
 // Delete pengaduan
 export const deletePengaduan = async (req, res) => {
   try {
