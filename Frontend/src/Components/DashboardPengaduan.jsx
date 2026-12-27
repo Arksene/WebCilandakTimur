@@ -36,7 +36,7 @@ const DashboardPengaduan = () => {
   const fetchPengaduan = async () => {
     setIsLoading(true);
     try {
-      const response = await axios.get(API_URL);
+      const response = await axios.get(`${API_URL}/admin`, getAuthHeader());
       const result = Array.isArray(response.data)
         ? response.data
         : response.data.data;
