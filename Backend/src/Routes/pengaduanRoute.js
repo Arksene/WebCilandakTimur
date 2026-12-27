@@ -22,10 +22,10 @@ router.get("/", getAllPengaduan);
 router.get("/admin", authMiddleware, getAllPengaduanAdmin);  
 
 //  Ambil pengaduan berdasarkan ID
-router.get("/id/:id", getPengaduanById);
+router.get("/id/:id", authMiddleware, getPengaduanById);
 
 //  Ambil pengaduan berdasarkan status
-router.get("/status/:status", getPengaduanByStatus);
+router.get("/status/:status",authMiddleware, getPengaduanByStatus);
 
 //  Update status pengaduan
 router.patch("/:id/status", authMiddleware, updateStatusPengaduan);
