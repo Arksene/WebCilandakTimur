@@ -3,7 +3,6 @@ import {
   createPengaduan,
   getAllPengaduan,
   updateStatusPengaduan,
-  updatePengaduan,
   deletePengaduan,
   getAllPengaduanAdmin,
 } from "../Controllers/PengaduanController.js";
