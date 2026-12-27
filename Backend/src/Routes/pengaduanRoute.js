@@ -2,8 +2,6 @@ import express from "express";
 import {
   createPengaduan,
   getAllPengaduan,
-  getPengaduanById,
-  getPengaduanByStatus,
   updateStatusPengaduan,
   updatePengaduan,
   deletePengaduan,
@@ -20,12 +18,6 @@ router.post("/", upload.single("buktiFoto"), createPengaduan);
 //  Ambil semua pengaduan
 router.get("/", getAllPengaduan);
 router.get("/admin", authMiddleware, getAllPengaduanAdmin);  
-
-//  Ambil pengaduan berdasarkan ID
-router.get("/id/:id", authMiddleware, getPengaduanById);
-
-//  Ambil pengaduan berdasarkan status
-router.get("/status/:status",authMiddleware, getPengaduanByStatus);
 
 //  Update status pengaduan
 router.patch("/:id/status", authMiddleware, updateStatusPengaduan);
