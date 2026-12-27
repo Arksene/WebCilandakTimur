@@ -8,7 +8,7 @@ import Chatbot from "../Components/Chatbot";
 
 const LaporPage = () => {
   const BASE_URL = import.meta.env.VITE_API_URL;
-  const API_URL = `${BASE_URL}/api/pengaduan/admin`;
+  const API_URL = `${BASE_URL}/api/pengaduan`;
 
   const [reports, setReports] = useState([]);
   const [formData, setFormData] = useState({
