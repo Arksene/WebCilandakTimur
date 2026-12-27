@@ -86,16 +86,22 @@ export const createPengaduan = async (req, res) => {
 // Ambil semua pengaduan
 export const getAllPengaduan = async (req, res) => {
   try {
-    const pengaduan = await prisma.pengaduan.findMany({
-      orderBy: {
-        createdAt: "desc",
-      },
-    });
+    const data = await prisma.pengaduan.findMany({
+    select: {
+      id: true,
+      namaPengadu: true,
+      judulPengaduan: true,
+      buktiFotoUrl: true,
+      status: true,
+      createdAt: true,
+    },
+    orderBy: { createdAt: "desc" },
+  });
 
     res.status(200).json({
       success: true,
       message: "Data pengaduan berhasil diambil",
-      data: pengaduan,
+      data: data,
     });
   } catch (error) {
     console.error("Error fetching pengaduan:", error);
@@ -103,6 +109,26 @@ export const getAllPengaduan = async (req, res) => {
       success: false,
       message: "Gagal mengambil data pengaduan",
       error: error.message,
+    });
+  }
+};
+
+export const getAllPengaduanAdmin = async (req, res) => {
+  try {
+    const data = await prisma.pengaduan.findMany({
+      orderBy: { createdAt: "desc" },
+    }); 
+
+    res.status(200).json({
+      success: true,
+      message: "Data pengaduan berhasil diambil",
+      data,
+    });
+  } catch (error) {
+    console.error("Error fetching pengaduan (admin):", error);
+    res.status(500).json({
+      success: false,
+      message: "Gagal mengambil data pengaduan",
     });
   }
 };
